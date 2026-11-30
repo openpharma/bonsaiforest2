@@ -9,6 +9,8 @@ This is a resubmission. In this version I have:
   more than 5 seconds. Examples that previously relied on undefined
   objects are now self-contained and use the package dataset.
 * Removed the use of the Suggests package 'cmdstanr' from the examples.
+* Made a unit test deterministic: it drew a 3-level treatment at random and
+  occasionally produced only 2 levels, failing on win-builder R-devel.
 
 ## R CMD check results
 
@@ -22,8 +24,12 @@ This is a resubmission. In this version I have:
   installed. Tests and vignettes only use it when available; examples
   do not use it.
 
+* The words flagged as possibly misspelled in DESCRIPTION (Wolbers,
+  Piironen, Vehtari, Zhang, Bürkner, et al.) are author names and the
+  Latin abbreviation "et al." in the method references.
+
 ## Test environments
 
 * local: macOS Tahoe 26.5.2 (aarch64), R 4.6.1
-* win-builder: R-devel (2026-11-02 r90827 ucrt)
+* win-builder: R-devel (2026-11-17 r90926 ucrt)
 * win-builder: R-release 4.6.2 (2026-10-29 ucrt)
