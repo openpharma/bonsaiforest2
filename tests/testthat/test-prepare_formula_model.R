@@ -67,6 +67,7 @@ expect_binary_treatment <- function(data, trt_var = "trt") {
 # TEST DATA
 
 
+set.seed(2026)
 test_data <- data.frame(
   outcome = rnorm(10),
   n_events = rpois(10, 5),
@@ -549,7 +550,7 @@ test_that("Character treatment converted correctly", {
 
 test_that("Non-binary treatment throws error", {
   test_data_multi <- test_data
-  test_data_multi$trt <- factor(c("A", "B", "C")[sample(1:3, nrow(test_data), replace = TRUE)])
+  test_data_multi$trt <- factor(rep(c("A", "B", "C"), length.out = nrow(test_data)))
 
   expect_error(
     prepare_formula_model(
