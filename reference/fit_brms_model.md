@@ -179,7 +179,7 @@ if (require("brms") && require("survival")) {
   # )
 
   # 3. Fit the model
-  if (FALSE) { # \dontrun{
+  # \donttest{
   fit <- fit_brms_model(
     prepared_model = prepared_model,
     unshrunk_prior = "normal(0, 2)",
@@ -189,7 +189,7 @@ if (require("brms") && require("survival")) {
   )
 
   print(fit)
-  } # }
+  # }
 }
 #> Loading required package: brms
 #> Loading required package: Rcpp
@@ -209,4 +209,48 @@ if (require("brms") && require("survival")) {
 #>     kidney
 #> Response type is 'survival'. Modeling the baseline hazard explicitly using bhaz().
 #> Applying stratification: estimating separate baseline hazards by 'region'.
+#> Fitting brms model...
+#> Compiling Stan program...
+#> Start sampling
+#> Warning: There were 5 divergent transitions after warmup. See
+#> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+#> to find out why this is a problem and how to eliminate them.
+#> Warning: Examine the pairs() plot to diagnose sampling problems
+#> Warning: Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+#> Running the chains for more iterations may help. See
+#> https://mc-stan.org/misc/warnings.html#tail-ess
+#> Warning: There were 5 divergent transitions after warmup. Increasing adapt_delta above 0.8 may help. See http://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+#>  Family: cox 
+#>   Links: mu = log 
+#> Formula: time | cens(1 - status) + bhaz(Boundary.knots = c(0.02, 99.98), knots = c(24, 46, 69), intercept = FALSE, gr = region) ~ unshrunktermeffect + shprogeffect + shpredeffect 
+#>          unshrunktermeffect ~ 0 + age + trt
+#>          shprogeffect ~ 0 + subgroup
+#>          shpredeffect ~ 0 + trt:subgroup
+#>    Data: data (Number of observations: 100) 
+#>   Draws: 2 chains, each with iter = 1000; warmup = 500; thin = 1;
+#>          total post-warmup draws = 1000
+#> 
+#> Regression Coefficients:
+#>                             Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+#> unshrunktermeffect_age          0.01      0.01    -0.01     0.02 1.01      778
+#> unshrunktermeffect_trt          0.04      0.43    -0.82     0.93 1.00      629
+#> shprogeffect_subgroupS1         0.20      0.35    -0.34     1.03 1.00      443
+#> shprogeffect_subgroupS2        -0.10      0.30    -0.89     0.40 1.00      660
+#> shprogeffect_subgroupS3         0.10      0.28    -0.40     0.83 1.00      451
+#> shpredeffect_trt:subgroupS1    -0.02      0.38    -0.88     0.86 1.00      739
+#> shpredeffect_trt:subgroupS2    -0.18      0.42    -1.28     0.48 1.00      773
+#> shpredeffect_trt:subgroupS3     0.12      0.40    -0.59     1.05 1.00      472
+#>                             Tail_ESS
+#> unshrunktermeffect_age           744
+#> unshrunktermeffect_trt           565
+#> shprogeffect_subgroupS1          759
+#> shprogeffect_subgroupS2          513
+#> shprogeffect_subgroupS3          725
+#> shpredeffect_trt:subgroupS1      599
+#> shpredeffect_trt:subgroupS2      699
+#> shpredeffect_trt:subgroupS3      674
+#> 
+#> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+#> and Tail_ESS are effective sample size measures, and Rhat is the potential
+#> scale reduction factor on split chains (at convergence, Rhat = 1).
 ```

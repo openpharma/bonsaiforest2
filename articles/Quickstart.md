@@ -139,12 +139,12 @@ oneway_x1 <- run_brms_analysis(
 )
 #> Running MCMC with 2 parallel chains...
 #> 
-#> Chain 1 finished in 2.2 seconds.
-#> Chain 2 finished in 2.5 seconds.
+#> Chain 1 finished in 1.3 seconds.
+#> Chain 2 finished in 1.4 seconds.
 #> 
 #> Both chains finished successfully.
-#> Mean chain execution time: 2.3 seconds.
-#> Total execution time: 2.7 seconds.
+#> Mean chain execution time: 1.3 seconds.
+#> Total execution time: 1.6 seconds.
 
 summary_oneway_x1 <- summary_subgroup_effects(brms_fit = oneway_x1)
 print(summary_oneway_x1)
@@ -152,8 +152,8 @@ print(summary_oneway_x1)
 #> # A tibble: 2 × 4
 #>   Subgroup Median CI_Lower CI_Upper
 #>   <chr>     <dbl>    <dbl>    <dbl>
-#> 1 x1: a    0.484     0.264    0.709
-#> 2 x1: b    0.0952   -0.217    0.409
+#> 1 x1: a    0.481     0.251    0.706
+#> 2 x1: b    0.0882   -0.231    0.392
 #> 
 #> $response_type
 #> [1] "continuous"
@@ -184,12 +184,12 @@ oneway_x2 <- run_brms_analysis(
 )
 #> Running MCMC with 2 parallel chains...
 #> 
-#> Chain 2 finished in 1.6 seconds.
-#> Chain 1 finished in 1.7 seconds.
+#> Chain 1 finished in 1.0 seconds.
+#> Chain 2 finished in 1.1 seconds.
 #> 
 #> Both chains finished successfully.
-#> Mean chain execution time: 1.6 seconds.
-#> Total execution time: 1.8 seconds.
+#> Mean chain execution time: 1.0 seconds.
+#> Total execution time: 1.2 seconds.
 
 summary_oneway_x2 <- summary_subgroup_effects(brms_fit = oneway_x2)
 ```
@@ -210,12 +210,12 @@ oneway_x3 <- run_brms_analysis(
 )
 #> Running MCMC with 2 parallel chains...
 #> 
-#> Chain 1 finished in 1.6 seconds.
-#> Chain 2 finished in 1.8 seconds.
+#> Chain 1 finished in 1.0 seconds.
+#> Chain 2 finished in 1.0 seconds.
 #> 
 #> Both chains finished successfully.
-#> Mean chain execution time: 1.7 seconds.
-#> Total execution time: 1.9 seconds.
+#> Mean chain execution time: 1.0 seconds.
+#> Total execution time: 1.1 seconds.
 
 summary_oneway_x3 <- summary_subgroup_effects(brms_fit = oneway_x3)
 ```
@@ -271,12 +271,12 @@ global_shrinkage_model <- run_brms_analysis(
 )
 #> Running MCMC with 2 parallel chains...
 #> 
-#> Chain 1 finished in 3.0 seconds.
-#> Chain 2 finished in 4.0 seconds.
+#> Chain 1 finished in 2.1 seconds.
+#> Chain 2 finished in 2.7 seconds.
 #> 
 #> Both chains finished successfully.
-#> Mean chain execution time: 3.5 seconds.
-#> Total execution time: 4.2 seconds.
+#> Mean chain execution time: 2.4 seconds.
+#> Total execution time: 2.8 seconds.
 ```
 
 ### 5.2 Summary of subgroup effects
@@ -303,15 +303,15 @@ print(global_summary)
 #> # A tibble: 9 × 4
 #>   Subgroup Median CI_Lower CI_Upper
 #>   <chr>     <dbl>    <dbl>    <dbl>
-#> 1 x1: a     0.465   0.231     0.710
-#> 2 x1: b     0.128  -0.226     0.462
-#> 3 x2: a     0.388   0.119     0.637
-#> 4 x2: b     0.403   0.172     0.692
-#> 5 x2: c     0.271   0.0216    0.518
-#> 6 x3: a     0.341   0.0747    0.567
-#> 7 x3: b     0.399   0.145     0.697
-#> 8 x3: c     0.367   0.125     0.658
-#> 9 x3: d     0.315   0.0313    0.546
+#> 1 x1: a     0.467   0.239     0.713
+#> 2 x1: b     0.133  -0.227     0.460
+#> 3 x2: a     0.376   0.125     0.627
+#> 4 x2: b     0.403   0.179     0.695
+#> 5 x2: c     0.268   0.0157    0.515
+#> 6 x3: a     0.335   0.0380    0.584
+#> 7 x3: b     0.395   0.165     0.701
+#> 8 x3: c     0.368   0.119     0.667
+#> 9 x3: d     0.319   0.0367    0.555
 #> 
 #> $response_type
 #> [1] "continuous"
