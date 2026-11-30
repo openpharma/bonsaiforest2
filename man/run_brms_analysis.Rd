@@ -124,7 +124,7 @@ if (require("brms") && require("survival")) {
   sim_data$subgroup <- as.factor(sim_data$subgroup)
 
   # 2. Run the full analysis using fixed effects (colon syntax)
-  \dontrun{
+  \donttest{
   full_fit_fixed <- run_brms_analysis(
     data = sim_data,
     response_formula = Surv(time, status) ~ trt,
@@ -136,7 +136,6 @@ if (require("brms") && require("survival")) {
     unshrunk_prior = "normal(0, 2)",
     shrunk_prognostic_prior = "horseshoe(scale_global = 1)",
     shrunk_predictive_prior = "horseshoe(scale_global = 1)",
-    backend = "cmdstanr",
     chains = 2, iter = 1000, warmup = 500, refresh = 0
   )
 
@@ -149,10 +148,9 @@ if (require("brms") && require("survival")) {
     response_formula = Surv(time, status) ~ trt,
     response_type = "survival",
     unshrunk_terms_formula = ~ age,
-    shrunk_prognostic_formula = ~ (0 + 1 || region),
+    shrunk_prognostic_formula = ~ 0 + region,
     shrunk_predictive_formula = ~ (0 + trt || subgroup),
     stratification_formula = ~ region,
-    backend = "cmdstanr",
     chains = 2, iter = 1000, warmup = 500, refresh = 0
   )
 

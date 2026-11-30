@@ -17,13 +17,29 @@ Combines estimates from multiple subgroup summary objects into a single
 summary object that can be plotted to compare models.
 }
 \examples{
-\dontrun{
-summary1 <- summary_subgroup_effects(brms_fit = model1)
-summary2 <- summary_subgroup_effects(brms_fit = model2)
+\donttest{
+fit_oneway <- run_brms_analysis(
+  data = shrink_data,
+  response_formula = y ~ trt,
+  response_type = "continuous",
+  unshrunk_terms_formula = ~ x1,
+  shrunk_predictive_formula = ~ (0 + trt || x1),
+  shrunk_predictive_prior = brms::set_prior("normal(0, 0.3)", class = "sd"),
+  chains = 1, iter = 500, warmup = 250, refresh = 0
+)
+fit_global <- run_brms_analysis(
+  data = shrink_data,
+  response_formula = y ~ trt,
+  response_type = "continuous",
+  unshrunk_terms_formula = ~ x1,
+  shrunk_predictive_formula = ~ 0 + trt:x1,
+  shrunk_predictive_prior = "horseshoe(scale_global = 0.3)",
+  chains = 1, iter = 500, warmup = 250, refresh = 0
+)
 
 combined <- combine_summaries(list(
-  "One-way model" = summary1,
-  "Global" = summary2
+  "One-way model" = summary_subgroup_effects(brms_fit = fit_oneway),
+  "Global model" = summary_subgroup_effects(brms_fit = fit_global)
 ))
 plot(combined)
 }
