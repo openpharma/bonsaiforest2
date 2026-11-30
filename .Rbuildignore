@@ -31,3 +31,4 @@ TODO
 ^data-raw$
 ^cran-comments\.md$
 ^\.claude$
+^CRAN-SUBMISSION$

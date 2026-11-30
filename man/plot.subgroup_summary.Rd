@@ -34,18 +34,18 @@ This is useful for comparing one-way models vs global models, different prior sp
 sensitivity analyses.
 }
 \examples{
-\dontrun{
-# Single model plot
-summary1 <- summary_subgroup_effects(brms_fit = model1)
-plot(summary1, title = "Subgroup Effects")
-
-# Multiple model comparison
-summary2 <- summary_subgroup_effects(brms_fit = model2)
-comparison <- list(
-  "Model 1" = summary1,
-  "Model 2" = summary2
+\donttest{
+fit <- run_brms_analysis(
+  data = shrink_data,
+  response_formula = y ~ trt,
+  response_type = "continuous",
+  unshrunk_terms_formula = ~ x1 + x2,
+  shrunk_predictive_formula = ~ 0 + trt:x1 + trt:x2,
+  shrunk_predictive_prior = "horseshoe(scale_global = 0.3)",
+  chains = 1, iter = 500, warmup = 250, refresh = 0
 )
-plot(comparison, title = "Model Comparison")
+subgroup_summary <- summary_subgroup_effects(brms_fit = fit)
+plot(subgroup_summary, title = "Subgroup Effects")
 }
 
 }

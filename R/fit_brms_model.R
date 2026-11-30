@@ -119,7 +119,7 @@
 #'   # )
 #'
 #'   # 3. Fit the model
-#'   \dontrun{
+#'   \donttest{
 #'   fit <- fit_brms_model(
 #'     prepared_model = prepared_model,
 #'     unshrunk_prior = "normal(0, 2)",

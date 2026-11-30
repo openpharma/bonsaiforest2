@@ -4,11 +4,11 @@
 \name{bonsaiforest2-package}
 \alias{bonsaiforest2}
 \alias{bonsaiforest2-package}
-\title{bonsaiforest2: Flexible Bayesian Shrinkage Based Forest Plots}
+\title{bonsaiforest2: Flexible Bayesian Shrinkage Models for Subgroup Analysis}
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-An extension of the 'bonsaiforest' package that provides increased flexibility in prior selection and modeling options. It supports four types of endpoints and simplifies the fitting and interpretation of Bayesian models for subgroup analysis. Leveraging 'brms', it distinguishes between prognostic and predictive factors using differential shrinkage priors and generates publication-ready forest plots.
+An extension of the 'bonsaiforest' package that provides increased flexibility in prior selection and modeling options. It supports four types of endpoints and simplifies the fitting and interpretation of Bayesian models for subgroup analysis. Leveraging 'brms', it distinguishes between prognostic and predictive factors using differential shrinkage priors and generates publication-ready forest plots. The methodology is described in Wolbers et al. (2026) \doi{10.1002/pst.70137} and Wolbers et al. (2025) \doi{10.1177/09622802241313292}. Models are fitted with 'brms' (Bürkner, 2017, \doi{10.18637/jss.v080.i01}) using shrinkage priors such as the regularized horseshoe (Piironen and Vehtari, 2017, \doi{10.1214/17-EJS1337SI}) and the R2-D2 prior (Zhang et al., 2022, \doi{10.1080/01621459.2020.1825449}).
 }
 \seealso{
 Useful links:
@@ -19,12 +19,13 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Miriam Pedrera Gomez \email{miriam.pedrera_gomez@roche.com}
+\strong{Maintainer}: Miriam Pedrera Gomez \email{miriam.pedrera@indivi.io}
 
 Authors:
 \itemize{
-  \item Isaac Gravestock \email{isaac.gravestock@roche.com}
-  \item Marcel Wolbers \email{marcel.wolbers@roche.com}
+  \item Miriam Pedrera Gomez \email{miriam.pedrera@indivi.io}
+  \item Isaac Gravestock \email{isaac.gravestock@bayer.com}
+  \item Marcel Wolbers \email{marcel.wolbers@bayer.com}
 }
 
 }
