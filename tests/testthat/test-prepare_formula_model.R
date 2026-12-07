@@ -763,3 +763,47 @@ test_that("Survival formula doesn't start with Surv", {
     regexp = "Must comply to pattern"
   )
 })
+
+test_that("Warns when shrunk predictive terms are silently dropped", {
+  expect_warning(
+    res <- prepare_formula_model(
+      test_data,
+      "outcome ~ trt",
+      unshrunk_terms_formula = ~region,
+      shrunk_predictive_formula = ~ 0 + trt:subgroup1 + age,
+      response_type = "continuous"
+    ),
+    regexp = "`shrunk_predictive_formula` were not included.*age"
+  )
+  expect_false("age" %in% all.vars(res$formula$pforms$shpredeffect))
+})
+
+test_that("No dropped-term warning for supported predictive syntaxes", {
+  expect_no_warning(
+    suppressMessages(prepare_formula_model(
+      test_data,
+      "outcome ~ trt",
+      unshrunk_terms_formula = ~ region + subgroup1 + subgroup2,
+      shrunk_predictive_formula = ~ 0 +
+        subgroup1:trt +
+        trt * subgroup2 +
+        (0 + trt || region),
+      response_type = "continuous"
+    ))
+  )
+})
+
+test_that(".check_dropped_terms compares normalised term labels", {
+  expect_silent(
+    .check_dropped_terms("~ 0 + x:trt", shpredeffect ~ 0 + trt:x, "f")
+  )
+  expect_warning(
+    dropped <- .check_dropped_terms(
+      "~ 0 + trt:x + z",
+      shpredeffect ~ 0 + trt:x,
+      "f"
+    ),
+    regexp = "z"
+  )
+  expect_identical(dropped, "z")
+})
