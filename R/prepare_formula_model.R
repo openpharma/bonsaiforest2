@@ -430,6 +430,26 @@ prepare_formula_model <- function(
     shrunk_pred_no_int = .has_no_intercept(shrunk_predictive_formula_str)
   )
 
+  # --- 6b. Guard against silently dropped terms ---
+  # The regex-based term handlers can miss terms they don't recognise; compare
+  # every input term with the sub-formula actually used for fitting.
+  # The shrunk predictive string is checked after `_onehot` renaming.
+  .check_dropped_terms(
+    unshrunk_terms_formula_str,
+    final_formula_obj$pforms$unshrunktermeffect,
+    "unshrunk_terms_formula"
+  )
+  .check_dropped_terms(
+    shrunk_prognostic_formula_str,
+    final_formula_obj$pforms$shprogeffect,
+    "shrunk_prognostic_formula"
+  )
+  .check_dropped_terms(
+    shrunk_predictive_formula_str,
+    final_formula_obj$pforms$shpredeffect,
+    "shrunk_predictive_formula"
+  )
+
   # --- 7. Extract Design Matrix Column Names (Preview for User) ---
   # Determine appropriate family for brms based on response type
   model_family <- switch(
@@ -1732,6 +1752,112 @@ prepare_formula_model <- function(
   unique_indices <- !duplicated(canonical_forms)
   return(terms[unique_indices])
 }
+
+#' Normalised Term Labels of a One-Sided Formula
+#'
+#' Uses `stats::terms()` to obtain term labels. Interaction labels are
+#' normalised by sorting their components (so `x:trt` equals `trt:x`) and
+#' whitespace is squished so that labels can be compared across formulas.
+#'
+#' @param f A formula or formula string, or `NULL`.
+#'
+#' @return A character vector of term labels, or `NULL` if `f` could not be
+#'   parsed.
+#' @noRd
+#'
+.normalised_term_labels <- function(f) {
+  if (is.null(f)) {
+    return(character(0))
+  }
+  if (is.character(f)) {
+    f <- tryCatch(stats::as.formula(f, env = emptyenv()), error = function(e) {
+      NULL
+    })
+    if (is.null(f)) {
+      return(NULL)
+    }
+  }
+  rhs <- stats::as.formula(call("~", f[[length(f)]]), env = emptyenv())
+  labels <- tryCatch(
+    attr(stats::terms(rhs), "term.labels"),
+    error = function(e) NULL
+  )
+  if (is.null(labels)) {
+    return(NULL)
+  }
+  labels <- stringr::str_squish(labels)
+  vapply(
+    labels,
+    function(lbl) {
+      # Leave group-level terms (containing `|`) untouched
+      if (grepl("|", lbl, fixed = TRUE)) {
+        return(lbl)
+      }
+      parts <- stringr::str_squish(strsplit(lbl, ":", fixed = TRUE)[[1]])
+      paste(sort(parts), collapse = ":")
+    },
+    character(1),
+    USE.NAMES = FALSE
+  )
+}
+
+
+#' Warn if Input Formula Terms Are Missing from the Fitted Sub-Formula
+#'
+#' Compares the terms of a user-supplied formula with those of the
+#' corresponding sub-formula in the assembled `brmsformula`. Falls back to
+#' comparing variables via `all.vars()` if term labels cannot be computed.
+#'
+#' @param input_str The (possibly variable-renamed) input formula string, or `NULL`.
+#' @param fitted_formula The corresponding sub-formula from `pforms`, or `NULL`.
+#' @param arg_name Name of the user-facing argument, used in the warning.
+#'
+#' @return Invisibly, a character vector of dropped terms (empty if none).
+#' @noRd
+#'
+.check_dropped_terms <- function(input_str, fitted_formula, arg_name) {
+  if (is.null(input_str) || !nzchar(input_str)) {
+    return(invisible(character(0)))
+  }
+
+  input_terms <- .normalised_term_labels(input_str)
+  fitted_terms <- .normalised_term_labels(fitted_formula)
+
+  if (!is.null(input_terms) && !is.null(fitted_terms)) {
+    dropped <- setdiff(input_terms, fitted_terms)
+    what <- "term(s)"
+  } else {
+    input_vars <- tryCatch(
+      all.vars(stats::as.formula(input_str, env = emptyenv())),
+      error = function(e) character(0)
+    )
+    fitted_vars <- if (is.null(fitted_formula)) {
+      character(0)
+    } else {
+      all.vars(fitted_formula)
+    }
+    dropped <- setdiff(input_vars, fitted_vars)
+    what <- "variable(s)"
+  }
+
+  if (length(dropped) > 0) {
+    warning(
+      "The following ",
+      what,
+      " in `",
+      arg_name,
+      "` were not included in the ",
+      "formula used for fitting: ",
+      paste(dropped, collapse = ", "),
+      ". ",
+      "Check that they use a supported syntax (`:`, `*`, or `(... || ...)` ",
+      "for predictive terms).",
+      call. = FALSE
+    )
+  }
+  invisible(dropped)
+}
+
 
 #' Assemble the Final brms Formula
 #'
